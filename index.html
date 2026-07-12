@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>RYSLAOV SHOP</title>
+<style>
+:root{
+--bg:#f8f9fa;--card:#fff;--text:#1a1a2e;--sub:#6c757d;--green:#00a86b;--green-h:#008f5a;--border:#e9ecef;--shadow:0 2px 16px rgba(0,0,0,0.04);--radius:16px;--radius-sm:10px;--gold:#f0a500;--gold-h:#d49400;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Inter',sans-serif;min-height:100vh;line-height:1.5}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+
+.hdr{background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.hdr-logo{font-size:20px;font-weight:800;letter-spacing:-0.5px;color:#111}.hdr-logo span{color:var(--green)}
+.hdr-right{display:flex;align-items:center;gap:10px;font-size:13px}
+.hdr-bal{font-size:12px;color:var(--sub)}.hdr-bal b{color:var(--green);font-size:14px}
+
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;background:var(--green);color:#fff;font-weight:600;font-size:13px;border-radius:50px;transition:all 0.2s;border:none;cursor:pointer;letter-spacing:0.2px;white-space:nowrap}
+.btn:hover{background:var(--green-h);box-shadow:0 4px 16px rgba(0,168,107,0.25);transform:translateY(-1px);text-decoration:none}
+.btn-o{background:#fff;color:var(--green);border:1.5px solid var(--green)}.btn-o:hover{background:#f0fdf6}
+.btn-s{padding:6px 14px;font-size:11px;border-radius:40px}
+.btn-d{background:#1a1a2e;color:#fff}.btn-d:hover{background:#000}
+.btn-r{background:#e74c3c;color:#fff}.btn-r:hover{background:#c0392b}
+.btn-admin{background:linear-gradient(135deg,var(--gold),#d49400);color:#000;font-weight:700;font-size:11px;padding:8px 16px;border-radius:50px;border:none;cursor:pointer;letter-spacing:0.5px;transition:all 0.2s;display:inline-flex;align-items:center;gap:5px}
+.btn-admin:hover{box-shadow:0 4px 20px rgba(240,165,0,0.4);transform:translateY(-1px);background:linear-gradient(135deg,#f5b730,#e0a000)}
+.btn-admin-s{font-size:10px;padding:5px 12px}
+
+.main{max-width:1200px;margin:0 auto;padding:24px 20px}
+.hero{text-align:center;padding:30px 20px 20px}
+.hero-title{font-size:36px;font-weight:800;letter-spacing:-1px;margin-bottom:4px}.hero-title span{color:var(--green)}
+.hero-sub{font-size:15px;color:var(--sub)}
+
+.ann{background:linear-gradient(135deg,#f0fdf6,#e8f8f0);border:1px solid #c8f0d8;border-radius:var(--radius-sm);padding:10px 20px;text-align:center;font-size:12px;color:#2d6a4f;margin-bottom:24px;font-weight:500}
+
+.sec-title{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;color:var(--green);letter-spacing:4px;text-transform:uppercase;margin:28px 0 14px}
+.sec-title::after{content:'';flex:1;height:1px;background:var(--border)}
+
+.g2{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+
+.pcard{background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);transition:all 0.25s;display:flex;flex-direction:column}
+.pcard:hover{border-color:var(--green);box-shadow:var(--shadow);transform:translateY(-2px)}
+.pcard-img{width:100%;height:180px;object-fit:cover;background:#f0f0f0}
+.pcard-body{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column}
+.pcard-cat{font-size:10px;color:var(--green);letter-spacing:3px;text-transform:uppercase;font-weight:600;margin-bottom:4px}
+.pcard-name{font-size:17px;font-weight:700;color:#111;margin-bottom:4px;line-height:1.3}
+.pcard-desc{font-size:12px;color:var(--sub);margin-bottom:10px;line-height:1.5;flex:1}
+.pcard-price{font-size:20px;font-weight:800;color:var(--green);margin-bottom:10px}
+.pcard-actions{display:flex;gap:8px}
+
+.card{background:var(--card);border-radius:var(--radius);padding:20px;border:1px solid var(--border);margin-bottom:12px;transition:all 0.2s}
+.card:hover{border-color:var(--green);box-shadow:var(--shadow)}
+
+.prod-hero{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:20px 0}
+@media(max-width:768px){.prod-hero{grid-template-columns:1fr}}
+.prod-img{border-radius:var(--radius);width:100%;height:350px;object-fit:cover;background:#f0f0f0}
+.prod-info{display:flex;flex-direction:column;justify-content:center}
+.prod-cat{font-size:10px;color:var(--green);letter-spacing:4px;text-transform:uppercase;font-weight:600;margin-bottom:6px}
+.prod-name{font-size:30px;font-weight:800;margin-bottom:8px;line-height:1.2}
+.prod-desc{font-size:14px;color:var(--sub);line-height:1.7;margin-bottom:16px}
+.prod-pb{background:#f9fdfb;border:1px solid #d0f0e0;border-radius:var(--radius-sm);padding:18px 20px;margin-bottom:16px}
+.prod-pl{font-size:10px;color:var(--green);letter-spacing:3px;text-transform:uppercase;font-weight:600}
+.prod-pv{font-size:36px;font-weight:800;color:#111;margin:4px 0}
+.prod-pu{font-size:14px;color:var(--sub)}
+
+.wb{background:#fafafa;border:1px solid #e0e0e0;padding:12px 16px;border-radius:var(--radius-sm);font-family:monospace;font-size:12px;word-break:break-all;color:#444;user-select:all}
+.wn{font-size:10px;color:var(--sub);margin-bottom:4px;letter-spacing:1px}
+
+.inp{width:100%;padding:10px 14px;background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:13px;outline:none;transition:0.2s;margin:5px 0}
+.inp:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(0,168,107,0.08)}
+.inp-s{padding:8px 12px;font-size:12px;width:auto}
+
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border)}
+th{color:var(--sub);font-size:9px;text-transform:uppercase;letter-spacing:2px;font-weight:700}
+td{font-size:12px;color:#444}
+
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:600}
+.bg-y{background:#fff8e1;color:#e67e22}.bg-g{background:#e8f5e9;color:#27ae60}.bg-r{background:#fdecea;color:#e74c3c}
+
+.stat-card{text-align:center;padding:16px}.stat-val{font-size:24px;font-weight:800}.stat-val.green{color:var(--green)}.stat-lbl{font-size:9px;color:var(--sub);letter-spacing:1px;margin-top:2px}
+
+footer{text-align:center;padding:24px;color:#aaa;font-size:11px;border-top:1px solid var(--border);margin-top:40px}footer a{color:#999;margin:0 6px}
+
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.fg{flex:1}
+
+.auth-page{max-width:440px;margin:60px auto;padding:20px}
+.auth-card{background:var(--card);border-radius:var(--radius);padding:30px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.auth-logo{text-align:center;font-size:28px;font-weight:800;margin-bottom:4px}.auth-logo span{color:var(--green)}
+.auth-sub{text-align:center;font-size:12px;color:var(--sub);margin-bottom:20px}
+.auth-link{text-align:center;margin-top:14px;font-size:12px}
+.auth-error{color:#e74c3c;font-size:11px;text-align:center;margin:6px 0;min-height:18px}
+
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:8px}
+.cart-item-info h4{font-size:14px;margin-bottom:2px}.cart-item-info span{font-size:12px;color:var(--sub)}
+
+.code-block{background:#1a1a2e;color:#0f0;padding:12px 16px;border-radius:var(--radius-sm);font-family:monospace;font-size:11px;max-height:250px;overflow-y:auto;line-height:1.8;word-break:break-all}
+
+.side{position:fixed;top:0;right:-320px;width:300px;height:100%;background:#fff;z-index:102;transition:.3s;box-shadow:-5px 0 30px rgba(0,0,0,.1);padding:24px;overflow-y:auto}
+.side.open{right:0}
+.sclose{color:#999;font-size:22px;cursor:pointer;float:right;border:none;background:none;line-height:1}
+.smenu{font-size:12px;font-weight:700;color:var(--green);letter-spacing:2px;margin:20px 0 8px;text-transform:uppercase}
+.sitem{display:block;padding:10px 0;color:#444;text-decoration:none;font-size:14px;border-bottom:1px solid #f0f0f0;transition:.2s;cursor:pointer;background:none;border-left:none;border-right:none;width:100%;text-align:left}
+.sitem:hover{color:var(--green)}
+.logout-btn{color:#e74c3c!important;font-weight:600}
+
+.mbtn{background:#fff;color:#333;border:1px solid #ddd;padding:8px 16px;cursor:pointer;font-size:13px;border-radius:20px;transition:.2s}
+.mbtn:hover{background:#f0f0f0}
+
+.hidden{display:none!important}
+
+.admin-section{background:var(--card);border-radius:var(--radius);padding:20px;border:1px solid var(--border);margin-bottom:16px}
+.admin-section-title{font-size:10px;color:var(--gold);letter-spacing:3px;font-weight:600;margin-bottom:12px;text-transform:uppercase}
+
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:600;background:#e8f5e9;color:#27ae60;margin-left:4px}
+.tag-new{background:#e3f2fd;color:#1976d2}
+
+.pulse{animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(240,165,0,0.4)}50%{box-shadow:0 0 0 8px rgba(240,165,0,0)}}
+</style>
+</head>
+<body>
+
+<!-- Боковое меню -->
+<div class="side" id="side">
+<button class="sclose" onclick="closeMenu()">&times;</button>
+<div style="font-size:18px;font-weight:800;color:#111;margin-bottom:10px;">Меню</div>
+<button class="sitem" onclick="navigate('home')">🏠 Главная</button>
+<button class="sitem" onclick="navigate('cart')">🛒 Корзина <span id="menuCartCount"></span></button>
+<button class="sitem" onclick="navigate('profile')">👤 Личный кабинет</button>
+<div class="smenu">Аккаунт</div>
+<div id="menuLoggedOut">
+<button class="sitem" onclick="navigate('login')">🔑 Войти</button>
+<button class="sitem" onclick="navigate('register')">✨ Регистрация</button>
+</div>
+<div id="menuLoggedIn" class="hidden">
+<div class="sitem" style="font-size:12px;color:var(--sub);">Вы: <b id="menuUsername"></b></div>
+<button class="sitem logout-btn" onclick="logout()">🚪 Выйти</button>
+</div>
+</div>
+
+<!-- Шапка -->
+<div class="hdr">
+<div class="hdr-logo">RYSLAOV <span>SHOP</span></div>
+<div class="hdr-right">
+<span class="hdr-bal" id="balDisplay"></span>
+<span id="headerBtns"></span>
+<button class="btn-admin pulse hidden" id="adminBtn" onclick="navigate('admin')">⚙ АДМИН</button>
+<button class="mbtn" onclick="openMenu()">☰ Меню</button>
+</div>
+</div>
+
+<!-- Контент -->
+<div class="main" id="mainContent"></div>
+
+<footer>© 2026 RYSLAOV SHOP · <a href="https://t.me/ryslyaovgpt">Поддержка</a> · Все права защищены</footer>
+
+<script>
+var WALLET="TQKHFRD7FGgHmXSogDPiZ9Mc6CdHHLbUUL";
+var ADMIN_CODE="74522i2sO4Eq0";
+var DP=[{id:1,cat:"Нейросети",name:"AI-изображения (50 шт)",price:1500,desc:"Midjourney/Stable Diffusion",img:"https://picsum.photos/seed/ai1/400/300",av:true},{id:2,cat:"Нейросети",name:"Голосовой AI-клон",price:5000,desc:"Озвучка вашим голосом",img:"https://picsum.photos/seed/ai2/400/300",av:true},{id:3,cat:"Нейросети",name:"AI-аватар",price:2000,desc:"Говорящий аватар",img:"https://picsum.photos/seed/ai3/400/300",av:true},{id:4,cat:"Доступы",name:"ChatGPT Plus",price:800,desc:"GPT-4 на 30 дней",img:"https://picsum.photos/seed/gpt/400/300",av:true},{id:5,cat:"Доступы",name:"Netflix Premium",price:400,desc:"4K, 4 устройства",img:"https://picsum.photos/seed/netflix/400/300",av:true},{id:6,cat:"Дизайн",name:"Оформление TG-канала",price:3000,desc:"Аватар, баннер",img:"https://picsum.photos/seed/design1/400/300",av:true},{id:7,cat:"Дизайн",name:"Шапка YouTube",price:1500,desc:"Баннер, PSD",img:"https://picsum.photos/seed/design2/400/300",av:true},{id:8,cat:"Озвучка",name:"Озвучка 1 мин",price:500,desc:"Чистый звук",img:"https://picsum.photos/seed/voice/400/300",av:true},{id:9,cat:"Тексты",name:"SEO-статья",price:1500,desc:"5000 знаков",img:"https://picsum.photos/seed/text/400/300",av:true},{id:10,cat:"Видео",name:"Reels/Shorts",price:1000,desc:"До 60 сек",img:"https://picsum.photos/seed/video/400/300",av:true},{id:11,cat:"Боты",name:"Telegram-бот",price:5000,desc:"Под ключ",img:"https://picsum.photos/seed/bot/400/300",av:true},{id:12,cat:"Реклама",name:"Таргет ВК",price:5000,desc:"Анализ ЦА",img:"https://picsum.photos/seed/ads/400/300",av:true},{id:13,cat:"Товары",name:"Гайд TG",price:500,desc:"PDF 50 стр",img:"https://picsum.photos/seed/guide/400/300",av:true},{id:14,cat:"Товары",name:"Пресеты LR (20)",price:800,desc:"Киберпанк, неон",img:"https://picsum.photos/seed/presets/400/300",av:true},{id:15,cat:"Услуги",name:"Консультация",price:3000,desc:"AI, TG, дизайн",img:"https://picsum.photos/seed/consult/400/300",av:true}];
+
+function LS(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function SS(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+var P=LS('rs_P',DP),U=LS('rs_U',{}),O=LS('rs_O',[]),M=LS('rs_M',['⚡ Добро пожаловать в RYSLAOV SHOP!']),PC=LS('rs_PC',[]),CU=LS('rs_CU',null),CA=LS('rs_CA',[]),IA=LS('rs_IA',false),AP=LS('rs_AP',ADMIN_CODE),NI=P.length+1;
+
+function SV(){SS('rs_P',P);SS('rs_U',U);SS('rs_O',O);SS('rs_M',M);SS('rs_PC',PC);SS('rs_CA',CA);SS('rs_CU',CU);SS('rs_IA',IA);SS('rs_AP',AP)}
+function GB(){return CU&&U[CU]?U[CU].bal||0:0}
+
+function navigate(page){
+    if(page==='home') renderHome();
+    else if(page==='login') renderLogin();
+    else if(page==='register') renderRegister();
+    else if(page==='cart') renderCartPage();
+    else if(page==='profile') renderProfilePage();
+    else if(page==='admin') renderAdminPage();
+    updateHeader();
+    closeMenu();
+}
+
+function openMenu(){document.getElementById('side').classList.add('open');updateMenu()}
+function closeMenu(){document.getElementById('side').classList.remove('open')}
+
+function updateMenu(){
+    document.getElementById('menuCartCount').innerText=CA.length?'('+CA.length+')':'';
+    document.getElementById('menuUsername').innerText=CU||'';
+    if(CU){document.getElementById('menuLoggedOut').classList.add('hidden');document.getElementById('menuLoggedIn').classList.remove('hidden')}
+    else{document.getElementById('menuLoggedOut').classList.remove('hidden');document.getElementById('menuLoggedIn').classList.add('hidden')}
+}
+
+function updateHeader(){
+    var bal=GB().toFixed(2);
+    document.getElementById('balDisplay').innerHTML=CU?'Баланс: <b>'+bal+'</b> USDT':'';
+    document.getElementById('headerBtns').innerHTML=CU?
+        '<a href="#" class="btn btn-o btn-s" onclick="navigate(\'profile\')">👤 Кабинет</a><a href="#" class="btn btn-s" onclick="navigate(\'cart\')">🛒 Корзина ('+CA.length+')</a>':
+        '<a href="#" class="btn btn-s" onclick="navigate(\'login\')">Войти</a><a href="#" class="btn btn-o btn-s" onclick="navigate(\'register\')">Регистрация</a>';
+    if(IA){document.getElementById('adminBtn').classList.remove('hidden')}
+    else{document.getElementById('adminBtn').classList.add('hidden')}
+}
+
+// ==================== ГЛАВНАЯ ====================
+function renderHome(){
+    var C={};
+    P.filter(p=>p.av).forEach(p=>{if(!C[p.cat])C[p.cat]=[];C[p.cat].push(p)});
+    var h='<div class="hero"><div class="hero-title">RYSLAOV <span>SHOP</span></div><div class="hero-sub">Цифровые товары и услуги · Оплата USDT · Мгновенная доставка</div></div>';
+    h+='<div class="ann">'+M.slice(-3).join(' · ')+' · Онлайн: '+Math.floor(Math.random()*10+1)+'</div>';
+    for(var c in C){
+        h+='<div class="sec-title">'+c+'</div><div class="g2">';
+        C[c].forEach(p=>{
+            var i=p.img||'https://picsum.photos/seed/'+p.id+'/400/300';
+            h+='<div class="pcard"><img src="'+i+'" class="pcard-img"><div class="pcard-body"><div class="pcard-cat">'+p.cat+'</div><div class="pcard-name">'+p.name+'</div><div class="pcard-desc">'+p.desc+'</div><div class="pcard-price">'+p.price.toLocaleString()+' ₽</div><div class="pcard-actions"><a href="#" class="btn btn-s" onclick="showProduct('+p.id+')">Подробнее</a><a href="#" class="btn btn-o btn-s" onclick="addToCart('+p.id+')">В корзину</a></div></div></div>';
+        });
+        h+='</div>';
+    }
+    document.getElementById('mainContent').innerHTML=h;
+}
+
+function showProduct(id){
+    var p=P.find(x=>x.id===id);if(!p)return;
+    var u=(p.price/90).toFixed(2),i=p.img||'https://picsum.photos/seed/'+id+'/600/450';
+    document.getElementById('mainContent').innerHTML='<a href="#" onclick="renderHome()" style="font-size:12px;">← Назад</a><div class="prod-hero"><img src="'+i+'" class="prod-img"><div class="prod-info"><div class="prod-cat">'+p.cat+'</div><div class="prod-name">'+p.name+'</div><div class="prod-desc">'+p.desc+'</div><div class="prod-pb"><div class="prod-pl">Стоимость</div><div class="prod-pv">'+p.price.toLocaleString()+' ₽</div><div class="prod-pu">≈ '+u+' USDT</div></div><div class="card"><div style="font-weight:700;">💳 Оплата USDT (TRC20)</div><div class="wn">Отправьте '+u+' USDT:</div><div class="wb">'+WALLET+'</div>'+(CU?'<div style="margin-top:8px;"><input class="inp" id="txHash" placeholder="Хеш транзакции"><input class="inp inp-s" id="promoInput" placeholder="Промокод" style="width:150px;"><button class="btn" style="margin-top:6px;" onclick="createOrder('+p.id+')">Я оплатил</button></div>':'<a href="#" class="btn" style="margin-top:8px;" onclick="navigate(\'login\')">Войдите для оплаты</a>')+'</div></div></div>';
+}
+
+function addToCart(id){if(!CA.find(x=>x.id===id)){var p=P.find(x=>x.id===id);if(p)CA.push({id:p.id,name:p.name,price:p.price})}SV();updateHeader();updateMenu()}
+
+// ==================== КОРЗИНА ====================
+function renderCartPage(){
+    var h='<div class="sec-title">🛒 Корзина</div>';
+    if(!CA.length){h+='<div class="card" style="text-align:center;padding:40px;">Корзина пуста</div>';document.getElementById('mainContent').innerHTML=h;return}
+    var t=0;CA.forEach(c=>{h+='<div class="cart-item"><div><h4>'+c.name+'</h4><span>'+c.price.toLocaleString()+' ₽</span></div><a href="#" class="btn btn-r btn-s" onclick="removeFromCart('+c.id+')">×</a></div>';t+=c.price});
+    var u=(t/90).toFixed(2);
+    h+='<div style="margin-top:12px;font-weight:700;">Итого: '+t.toLocaleString()+' ₽ ≈ '+u+' USDT</div>';
+    if(CU)h+='<div class="card" style="margin-top:10px;"><div style="font-weight:700;">💳 Оплата</div><div class="wb" style="margin:8px 0;">'+WALLET+'</div><div>'+u+' USDT</div><input class="inp" id="cartTx" placeholder="Хеш"><input class="inp inp-s" id="cartPromo" placeholder="Промокод" style="width:150px;"><button class="btn" style="margin-top:6px;" onclick="createCartOrder()">Я оплатил</button></div>';
+    else h+='<a href="#" class="btn" onclick="navigate(\'login\')">Войдите для оформления</a>';
+    document.getElementById('mainContent').innerHTML=h;
+}
+function removeFromCart(id){CA=CA.filter(x=>x.id!==id);SV();renderCartPage();updateHeader();updateMenu()}
+function createOrder(pid){
+    var tx=document.getElementById('txHash')?.value||'',pr=document.getElementById('promoInput')?.value?.trim()?.toUpperCase()||'';
+    var p=P.find(x=>x.id===pid);if(!p)return;
+    var u=+(p.price/90).toFixed(2),d=0;
+    if(pr){var pc=PC.find(x=>x.code===pr&&x.active);if(pc&&(pc.maxU===0||pc.used<pc.maxU)){d=pc.disc;pc.used++;u=+(u*(1-d/100)).toFixed(2)}}
+    O.push({id:O.length+1,num:'RYS-'+Date.now()+'-'+Math.random().toString(36).substr(2,3).toUpperCase(),user:CU,items:[{id:p.id,name:p.name,price:p.price}],amount:u,discount:d,promo:pr,tx:tx,status:'pending',date:new Date().toISOString().slice(0,10)});
+    SV();alert('Заказ создан!');renderHome();updateHeader();
+}
+function createCartOrder(){
+    if(!CA.length)return;
+    var tx=document.getElementById('cartTx')?.value||'',pr=document.getElementById('cartPromo')?.value?.trim()?.toUpperCase()||'';
+    var t=CA.reduce((s,c)=>s+c.price,0),u=+(t/90).toFixed(2),d=0;
+    if(pr){var pc=PC.find(x=>x.code===pr&&x.active);if(pc&&(pc.maxU===0||pc.used<pc.maxU)){d=pc.disc;pc.used++;u=+(u*(1-d/100)).toFixed(2)}}
+    O.push({id:O.length+1,num:'RYS-'+Date.now()+'-'+Math.random().toString(36).substr(2,3).toUpperCase(),user:CU,items:[...CA],amount:u,discount:d,promo:pr,tx:tx,status:'pending',date:new Date().toISOString().slice(0,10)});
+    CA=[];SV();alert('Заказ создан!');renderHome();updateHeader();updateMenu();
+}
+
+// ==================== ПРОФИЛЬ ====================
+function renderProfilePage(){
+    if(!CU){navigate('login');return}
+    var b=GB().toFixed(2),mo=O.filter(o=>o.user===CU);
+    var h='<div class="sec-title">👤 Личный кабинет</div><div class="g2"><div class="card"><div style="color:var(--sub);font-size:11px;">ЛОГИН</div><div style="font-size:20px;font-weight:700;">'+CU+'</div></div><div class="card"><div style="color:var(--sub);font-size:11px;">БАЛАНС</div><div style="font-size:28px;font-weight:800;color:var(--green);">'+b+' USDT</div></div></div><div class="sec-title">Мои заказы</div>';
+    if(!mo.length)h+='<div class="card" style="text-align:center;padding:30px;">Заказов нет</div>';
+    else{h+='<table><tr><th>Номер</th><th>Сумма</th><th>Скидка</th><th>Статус</th><th>Дата</th></tr>';mo.reverse().forEach(o=>{var bg=o.status==='done'?'bg-g':(o.status==='pending'?'bg-y':'bg-r');h+='<tr><td style="font-family:monospace;font-size:11px;">'+o.num+'</td><td>'+o.amount+' USDT</td><td>'+o.discount+'%</td><td><span class="badge '+bg+'">'+o.status+'</span></td><td>'+o.date+'</td></tr>'});h+='</table>'}
+    document.getElementById('mainContent').innerHTML=h;
+}
+
+// ==================== АВТОРИЗАЦИЯ ====================
+function renderLogin(){
+    document.getElementById('mainContent').innerHTML='<div class="auth-page"><div class="auth-card"><div class="auth-logo">RYSLAOV <span>SHOP</span></div><div class="auth-sub">Вход в аккаунт</div><div id="loginError" class="auth-error"></div><input class="inp" id="loginUser" placeholder="Логин"><input class="inp" id="loginPass" type="password" placeholder="Пароль"><button class="btn" style="width:100%;margin-top:8px;" onclick="doLogin()">Войти</button><div class="auth-link">Нет аккаунта? <a href="#" onclick="navigate(\'register\')">Зарегистрироваться</a></div></div></div>';
+}
+function renderRegister(){
+    document.getElementById('mainContent').innerHTML='<div class="auth-page"><div class="auth-card"><div class="auth-logo">RYSLAOV <span>SHOP</span></div><div class="auth-sub">Создание аккаунта</div><div id="regError" class="auth-error"></div><input class="inp" id="regUser" placeholder="Придумайте логин"><input class="inp" id="regPass" type="password" placeholder="Придумайте пароль"><button class="btn" style="width:100%;margin-top:8px;" onclick="doRegister()">Зарегистрироваться</button><div class="auth-link">Уже есть аккаунт? <a href="#" onclick="navigate(\'login\')">Войти</a></div></div></div>';
+}
+function doLogin(){
+    var u=document.getElementById('loginUser')?.value?.trim();
+    var p=document.getElementById('loginPass')?.value;
+    var err=document.getElementById('loginError');
+    if(!u||!p){err.innerText='Заполните все поля';return}
+    if(!U[u]){err.innerText='Аккаунт не найден. Зарегистрируйтесь.';return}
+    if(U[u].pw!==p){err.innerText='Неверный пароль';return}
+    CU=u;IA=(u==='admin'&&p===AP);SV();updateHeader();updateMenu();renderHome();
+}
+function doRegister(){
+    var u=document.getElementById('regUser')?.value?.trim();
+    var p=document.getElementById('regPass')?.value;
+    var err=document.getElementById('regError');
+    if(!u||!p||u.length<3||p.length<3){err.innerText='Минимум 3 символа';return}
+    if(U[u]){err.innerText='Логин занят';return}
+    U[u]={pw:p,bal:0,created:new Date().toISOString()};
+    CU=u;SV();updateHeader();updateMenu();renderHome();
+}
+function logout(){CU=null;IA=false;SV();updateHeader();updateMenu();closeMenu();renderHome()}
+
+// ==================== АДМИН-ПАНЕЛЬ ====================
+function renderAdminPage(){
+    if(!IA){navigate('login');return}
+    var h='<div class="sec-title">⚙ Админ-панель</div>';
+    h+='<div class="admin-section"><div class="admin-section-title">📊 Статистика</div><div class="g4">';
+    h+='<div class="card stat-card"><div class="stat-val green">'+Math.floor(Math.random()*5+1)+'</div><div class="stat-lbl">Онлайн</div></div>';
+    h+='<div class="card stat-card"><div class="stat-val">'+O.length+'</div><div class="stat-lbl">Заказов</div></div>';
+    h+='<div class="card stat-card"><div class="stat-val">'+Object.keys(U).length+'</div><div class="stat-lbl">Пользователей</div></div>';
+    h+='<div class="card stat-card"><div class="stat-val green">'+O.filter(o=>o.status==='done').reduce((s,o)=>s+o.amount,0).toFixed(2)+'</div><div class="stat-lbl">USDT выручка</div></div>';
+    h+='</div></div>';
+    h+='<div class="admin-section"><div class="admin-section-title">📢 Табло сообщений</div><div class="row" style="margin-bottom:8px;"><input class="inp fg" id="msgInput" placeholder="Текст..."><button class="btn btn-s" onclick="addMessage()">Добавить</button></div><div id="msgList">'+M.map((m,i)=>'<div class="row" style="padding:4px 0;border-bottom:1px solid #eee;font-size:11px;"><span>'+m+'</span><a href="#" class="btn btn-r btn-s" onclick="delMsg('+i+')">×</a></div>').join('')+'</div></div>';
+    h+='<div class="admin-section"><div class="admin-section-title">📦 Товары</div><div class="row" style="margin-bottom:8px;"><input class="inp inp-s" id="prodCat" placeholder="Категория" style="width:100px;"><input class="inp inp-s fg" id="prodName" placeholder="Название"><input class="inp inp-s" id="prodPrice" placeholder="Цена" type="number" style="width:80px;"></div><div class="row" style="margin-bottom:6px;"><input class="inp inp-s fg" id="prodDesc" placeholder="Описание"><input class="inp inp-s" id="prodImg" placeholder="URL картинки" style="width:160px;"><button class="btn btn-s" onclick="addProduct()">Добавить</button></div><table><tr><th>ID</th><th>Кат</th><th>Название</th><th>Цена</th><th>Дост</th><th>Действия</th></tr>';
+    P.forEach(p=>{h+='<tr><td>'+p.id+'</td><td>'+p.cat+'</td><td>'+p.name+'</td><td>'+p.price+' ₽</td><td>'+(p.av?'✅':'❌')+'</td><td><a href="#" class="btn btn-o btn-s" onclick="toggleProduct('+p.id+')">'+(p.av?'Откл':'Вкл')+'</a> <a href="#" class="btn btn-r btn-s" onclick="deleteProduct('+p.id+')">Удл</a></td></tr>'});
+    h+='</table></div>';
+    h+='<div class="admin-section"><div class="admin-section-title">🎫 Промокоды</div><div class="row" style="margin-bottom:6px;"><input class="inp inp-s" id="promoCode" placeholder="Код" style="width:100px;"><input class="inp inp-s" id="promoDisc" placeholder="Скидка %" type="number" style="width:80px;"><input class="inp inp-s" id="promoMax" placeholder="Лимит" type="number" value="0" style="width:70px;"><button class="btn btn-s" onclick="addPromo()">Добавить</button></div><div id="promoList">'+PC.map(pc=>'<div class="row" style="font-size:11px;"><span>'+pc.code+' — '+pc.disc+'% ('+pc.used+'/'+(pc.maxU||'∞')+') '+(pc.active?'✅':'❌')+'</span><a href="#" class="btn btn-o btn-s" onclick="togglePromo(\''+pc.code+'\')">'+(pc.active?'Откл':'Вкл')+'</a></div>').join('')+'</div></div>';
+    var us=Object.entries(U).sort((a,b)=>new Date(b[1].created||0)-new Date(a[1].created||0));
+    h+='<div class="admin-section"><div class="admin-section-title">👥 Пользователи</div><table><tr><th>Логин</th><th>Баланс</th><th>Дата регистрации</th><th>Статус</th></tr>';
+    us.forEach(([un,ud])=>{var d=ud.created?new Date(ud.created).toLocaleDateString():'—';var isNew=(new Date()-new Date(ud.created||0))<86400000;h+='<tr><td><b>'+un+'</b>'+(isNew?' <span class="tag tag-new">Новый</span>':'')+'</td><td>'+ud.bal+' USDT</td><td>'+d+'</td><td>'+(isNew?'🟢 Сегодня':'—')+'</td></tr>'});
+    h+='</table></div>';
+    h+='<div class="admin-section"><div class="admin-section-title">📋 Заказы</div><table><tr><th>Номер</th><th>Польз</th><th>Сумма</th><th>Скидка</th><th>Статус</th><th>Действие</th></tr>';
+    O.slice().reverse().forEach(o=>{h+='<tr><td style="font-family:monospace;font-size:11px;">'+o.num+'</td><td>'+o.user+'</td><td>'+o.amount+' USDT</td><td>'+o.discount+'%</td><td><span class="badge '+(o.status==='done'?'bg-g':'bg-y')+'">'+o.status+'</span></td><td>'+(o.status==='pending'?'<a href="#" class="btn btn-s" onclick="doneOrder('+o.id+')">Выполнен</a>':'—')+'</td></tr>'});
+    h+='</table></div>';
+    h+='<div class="admin-section"><div class="admin-section-title">🔐 База логин:пароль</div><div class="code-block">'+Object.entries(U).map(([un,ud])=>un+':'+ud.pw+' — '+ud.bal+' USDT — '+new Date(ud.created||0).toLocaleDateString()).join('<br>')+'</div></div>';
+    h+='<div class="admin-section"><div class="admin-section-title">🔒 Смена пароля админа</div><div class="row"><input class="inp fg" id="newAdminPw" placeholder="Новый пароль"><button class="btn btn-s" onclick="changeAdminPw()">Сменить</button></div></div>';
+    document.getElementById('mainContent').innerHTML=h;
+}
+
+function addMessage(){var t=document.getElementById('msgInput').value.trim();if(t){M.push(t);SV();renderAdminPage()}}
+function delMsg(i){M.splice(i,1);SV();renderAdminPage()}
+function addProduct(){var c=document.getElementById('prodCat').value.trim(),n=document.getElementById('prodName').value.trim(),p=parseFloat(document.getElementById('prodPrice').value),d=document.getElementById('prodDesc').value.trim(),i=document.getElementById('prodImg').value.trim();if(!c||!n||!p)return alert('Заполните поля');P.push({id:NI++,cat:c,name:n,price:p,desc:d,img:i,av:true});SV();renderAdminPage()}
+function toggleProduct(id){var p=P.find(x=>x.id===id);if(p){p.av=!p.av;SV();renderAdminPage()}}
+function deleteProduct(id){P=P.filter(x=>x.id!==id);SV();renderAdminPage()}
+function addPromo(){var c=document.getElementById('promoCode').value.trim().toUpperCase(),d=parseInt(document.getElementById('promoDisc').value),m=parseInt(document.getElementById('promoMax').value)||0;if(!c||!d||d<1||d>100)return alert('Неверные данные');PC.push({code:c,disc:d,maxU:m,used:0,active:true});SV();renderAdminPage()}
+function togglePromo(code){var p=PC.find(x=>x.code===code);if(p){p.active=!p.active;SV();renderAdminPage()}}
+function doneOrder(id){var o=O.find(x=>x.id===id);if(o){o.status='done';SV();renderAdminPage()}}
+function changeAdminPw(){var np=document.getElementById('newAdminPw').value.trim();if(!np||np.length<3)return alert('Минимум 3 символа');AP=np;if(U['admin'])U['admin'].pw=np;SV();renderAdminPage();alert('Пароль изменён!')}
+
+renderHome();updateHeader();updateMenu();
+setInterval(SV,5000);
+</script>
+</body>
+</html>
